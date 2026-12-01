@@ -93,10 +93,10 @@ gpresult /r
 ## Screenshots
 
 ### OU structure
-![OU structure](screenshots/01-ou-structure.png)
+![OU structure](01-ou-structure.png)
 
 ### Users and groups
-![Users list](screenshots/02-users-list.png)
+![Users list](02-users-list.png)
 
 ### Group Policy result on the client
-![gpresult](screenshots/03-gpresult.png)
+![gpresult](03-gpresult.png)
