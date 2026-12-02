@@ -73,10 +73,10 @@ gpresult /r
 |---|---|---|
 | Installer error: Windows cannot find the Microsoft Software License Terms | Corrupt or incomplete ISO / unattended install interfering | Re-downloaded the ISO, recreated the VM with unattended install skipped |
 | Extension Pack install failed: Administrators group membership required | VirtualBox not running elevated | Ran VirtualBox as administrator |
-| VM error VERR_PATH_NOT_FOUND on the .vbox-tmp file | VM folder missing or out of sync | Removed the VM and recreated it with a virtual disk |
+| DC01 Address Leases showed 192.168.100.100, while client still showed 169.254.x.x (Preferred) | VirtualBox LabNet had Promiscuous Mode set to Deny, blocking virtual network frames/broadcasts between VMs on the network. | Change Promiscuous Mode from Deny to Allow All on LabNet, then run ipconfig /release and ipconfig /renew on the client. |
 | Warning: default gateway not in the same subnet | Gateway entered on the isolated lab adapter | Cleared the gateway; no router exists on LabNet |
 | DNS delegation warning during DC promotion | No parent zone exists for lab.local | Expected for a new forest; ignored |
-| dcdiag DFSREvent test failed | Startup events from DFS Replication after promotion | Confirmed SYSVOL and NETLOGON shares existed; error cleared on later runs |
+| Deleting a computer account in dsa.msc did not unjoin the client PC | Removing the computer object on DC01 only deletes the AD directory record; it does not change the client OS's local domain membership state.| on DC01 only deletes the AD directory record; it does not change the client OS's local domain membership state.	Unjoin directly on the client VM via sysdm.cpl (Change... > Workgroup > WORKGROUP) and restart the client. |
 | Could not paste into VM | Shared clipboard / Guest Additions not enabled | Enabled Devices, Shared Clipboard, Bidirectional and installed Guest Additions |
 | Domain account not found / incorrect username or password on client | Client not yet joined, wrong sign-in location, uncertain password | Verified join, signed in at Other user with LAB\vj-admin, reset the password in AD |
 | Drive maps and restrictions applied domain-wide | Settings placed in the Default Domain Policy | Removed them and created separate GPOs linked to specific OUs |
